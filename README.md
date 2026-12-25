@@ -18,8 +18,17 @@ A Model Context Protocol (MCP) server for managing Radarr via natural language i
 
 ### Optional
 - `RADARR_URL` - Radarr instance URL (default: `http://localhost:7878`)
+- `RADARR_CONNECT_TIMEOUT` - HTTP connection timeout in seconds (default: `3.05`)
+- `RADARR_READ_TIMEOUT` - HTTP read-inactivity timeout in seconds (default: `20`)
 - `MCP_HOST` - Host to bind server to (default: `localhost`)
 - `MCP_PORT` - MCP server port (default: `7979`)
+
+Timeouts must be positive finite numbers. They do not impose a total request
+deadline: DNS resolution, multiple connection attempts, or a response that
+continues sending data can take longer. Allow sufficient client timeout headroom.
+Upstream failures are MCP tool errors, not empty results. Requests are not
+automatically retried; a failed change may already have been applied, so check
+Radarr before retrying.
 
 ## Docker Usage
 
@@ -75,6 +84,8 @@ export RADARR_URL=http://localhost:7878
 # Run the server
 uv run main.py
 ```
+
+Run focused tests with `uv run --locked python -m unittest discover -s tests`.
 
 ## Available Tools
 
